@@ -1,0 +1,33 @@
+{
+  "name": "react-native-zoho-payments",
+  "version": "1.0.0",
+  "description": "React Native plugin for Zoho Payments integration with support for Android and iOS",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react-native",
+    "zoho",
+    "payments",
+    "zoho-payments",
+    "android",
+    "ios",
+    "payment-gateway"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/react-native-zoho-payments.git"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "react": "^18.2.0",
+    "react-native": "^0.72.0"
+  }
+}
+
