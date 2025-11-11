@@ -19,7 +19,7 @@
     "type": "git",
     "url": "https://github.com/dageektech/react-native-zoho-payments.git"
   },
-  "author": "Your Name",
+  "author": "Dageek Tech",
   "license": "MIT",
   "peerDependencies": {
     "react": "*",
