@@ -1,6 +1,7 @@
 package com.zohopayments;
 
 import android.app.Activity;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -13,11 +14,12 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.bridge.WritableNativeMap;
 
-import com.zoho.payment.checkout.CheckoutOptions;
-import com.zoho.payment.checkout.CheckoutSDK;
-import com.zoho.payment.checkout.PaymentMethod;
-import com.zoho.payment.checkout.ZohoPaymentsCheckoutCallback;
-import com.zoho.payment.checkout.ZohoPaymentsDomain;
+import com.zoho.paymentsdk.model.CheckoutOptions;
+import com.zoho.paymentsdk.CheckoutSDK;
+import com.zoho.paymentsdk.model.PaymentMethod;
+import com.zoho.paymentsdk.ZohoPayCheckoutCallback;
+import com.zoho.paymentsdk.ZohoPayDomain;
+import com.zoho.paymentsdk.ZohoPaymentsEnvironment;
 
 public class ZohoPaymentsModule extends ReactContextBaseJavaModule implements ActivityEventListener {
     private static final String MODULE_NAME = "ZohoPaymentsModule";
@@ -64,6 +66,15 @@ public class ZohoPaymentsModule extends ReactContextBaseJavaModule implements Ac
             checkoutPromise = promise;
 
             String paymentSessionId = options.hasKey("paymentSessionId") ? options.getString("paymentSessionId") : "";
+            
+            if (paymentSessionId == null || paymentSessionId.trim().isEmpty()) {
+                checkoutPromise.reject("INVALID_SESSION", "Payment session ID is required. Please create a payment session from your backend first.");
+                checkoutPromise = null;
+                return;
+            }
+
+            Log.d("ZohoPaymentsModule", "Starting checkout with session ID: " + paymentSessionId);
+
             String description = options.hasKey("description") ? options.getString("description") : "";
             String invoiceNumber = options.hasKey("invoiceNumber") ? options.getString("invoiceNumber") : "";
             String referenceNumber = options.hasKey("referenceNumber") ? options.getString("referenceNumber") : "";
@@ -97,8 +108,9 @@ public class ZohoPaymentsModule extends ReactContextBaseJavaModule implements Ac
             CheckoutSDK.INSTANCE.showCheckout(
                 currentActivity,
                 checkoutOptions,
-                ZohoPaymentsDomain.IN,
-                new ZohoPaymentsCheckoutCallback() {
+                ZohoPayDomain.IN,
+                ZohoPaymentsEnvironment.live,
+                new ZohoPayCheckoutCallback() {
                     @Override
                     public void onPaymentSuccess(@NonNull String paymentId, @NonNull String signature) {
                         if (checkoutPromise != null) {

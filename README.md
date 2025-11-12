@@ -5,6 +5,8 @@ A React Native plugin for integrating Zoho Payments with support for both Androi
 [![npm version](https://img.shields.io/npm/v/react-native-zoho-payments.svg)](https://www.npmjs.com/package/react-native-zoho-payments)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+📚 **[Quick Setup Guide](./QUICK_SETUP.md)** | 🔧 **[Troubleshooting](./TROUBLESHOOTING.md)** | 💬 **[Report Issue](https://github.com/dageektech/react-native-zoho-payments/issues)**
+
 ## Features
 
 - ✅ Support for both Android and iOS
@@ -13,6 +15,8 @@ A React Native plugin for integrating Zoho Payments with support for both Androi
 - ✅ Promise-based async operations
 - ✅ Comprehensive error handling
 - ✅ TypeScript type definitions (coming soon)
+
+> 🔥 **Quick Fix for Android Build Errors:** If you encounter `package com.zoho.payment.checkout does not exist`, you need to add `maven { url 'https://maven.zohodl.com' }` to your project's `android/build.gradle`. See [Android Setup](#android-setup) section below or the [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) guide.
 
 ## Requirements
 
@@ -59,18 +63,36 @@ platform :ios, '13.0'
 
 ### Android Setup
 
-1. The plugin should be automatically linked. Ensure your `android/build.gradle` has the minimum SDK version:
-
-```gradle
-minSdkVersion = 26
-```
-
-2. The Zoho Payments Maven repository is automatically added by the plugin. If you encounter any issues, manually add it to your project-level `build.gradle`:
+1. **IMPORTANT:** Add the Zoho Maven repository to your project-level `android/build.gradle` file:
 
 ```gradle
 allprojects {
     repositories {
-        maven { url 'https://maven.zohodl.com' }
+        google()
+        mavenCentral()
+        maven { url 'https://maven.zohodl.com' }  // Add this line
+    }
+}
+```
+
+**For React Native 0.73+ using `settings.gradle`:**
+
+```gradle
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://maven.zohodl.com' }  // Add this line
+    }
+}
+```
+
+2. Ensure your `android/build.gradle` has the minimum SDK version:
+
+```gradle
+buildscript {
+    ext {
+        minSdkVersion = 26  // Must be 26 or higher
     }
 }
 ```
@@ -80,6 +102,17 @@ allprojects {
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 ```
+
+4. **After adding the repository, clean and rebuild:**
+
+```bash
+cd android
+./gradlew clean
+cd ..
+npx react-native run-android
+```
+
+> ⚠️ **Common Issue:** If you get "package com.zoho.payment.checkout does not exist" error, see the [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) guide.
 
 ## Usage
 
@@ -389,6 +422,27 @@ try {
 5. **Validate on server**: Never trust client-side payment status alone; always verify with Zoho Payments API
 
 ## Troubleshooting
+
+### 🚨 Common Android Build Error
+
+**Error:** `package com.zoho.payment.checkout does not exist`
+
+**Solution:** This is the most common issue. You **MUST** add the Zoho Maven repository to your project's `android/build.gradle`:
+
+```gradle
+allprojects {
+    repositories {
+        maven { url 'https://maven.zohodl.com' }  // Required!
+    }
+}
+```
+
+Then clean and rebuild:
+```bash
+cd android && ./gradlew clean && cd .. && npx react-native run-android
+```
+
+**📖 For detailed troubleshooting, see [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)**
 
 ### Android Issues
 

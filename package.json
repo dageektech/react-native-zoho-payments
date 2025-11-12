@@ -1,6 +1,6 @@
 {
   "name": "react-native-zoho-payments",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "React Native plugin for Zoho Payments integration with support for Android and iOS",
   "main": "src/index.js",
   "scripts": {

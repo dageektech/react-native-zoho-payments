@@ -1,74 +1,97 @@
-# Zoho Payments Example App
+This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-This is an example React Native application demonstrating the integration of `react-native-zoho-payments` plugin.
+# Getting Started
 
-## Prerequisites
+> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-- Node.js >= 16
-- React Native development environment set up for Android and/or iOS
-- For iOS: Xcode and CocoaPods installed
-- For Android: Android Studio and Android SDK
+## Step 1: Start Metro
 
-## Installation
+First, you will need to run **Metro**, the JavaScript build tool for React Native.
 
-1. Install dependencies:
+To start the Metro dev server, run the following command from the root of your React Native project:
 
-```bash
-npm install
-# or
-yarn install
+```sh
+# Using npm
+npm start
+
+# OR using Yarn
+yarn start
 ```
 
-2. For iOS, install CocoaPods:
+## Step 2: Build and run your app
 
-```bash
-cd ios
-pod install
-cd ..
-```
-
-## Running the Example
+With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
 ### Android
 
-```bash
+```sh
+# Using npm
 npm run android
-# or
+
+# OR using Yarn
 yarn android
 ```
 
 ### iOS
 
-```bash
+For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+
+The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+
+```sh
+bundle install
+```
+
+Then, and every time you update your native dependencies, run:
+
+```sh
+bundle exec pod install
+```
+
+For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+
+```sh
+# Using npm
 npm run ios
-# or
+
+# OR using Yarn
 yarn ios
 ```
 
-## Using the Example
+If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
-1. **Initialize the SDK**: Enter your Zoho Payments API Key and Account ID, then tap "Initialize"
-2. **Configure Payment**: Fill in the payment details including:
-   - Payment Session ID (obtain from your backend)
-   - Customer information
-   - Select payment method
-3. **Proceed to Payment**: Tap the button to launch the Zoho Payments checkout widget
+This is one way to run your app — you can also build it directly from Android Studio or Xcode.
 
-## Getting Payment Session ID
+## Step 3: Modify your app
 
-The Payment Session ID must be obtained from your backend server by calling the Zoho Payments API:
+Now that you have successfully run the app, let's make changes!
 
-```bash
-POST https://payments.zoho.in/api/v1/paymentsession
-```
+Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
 
-See [Zoho Payments API Documentation](https://www.zoho.com/in/payments/api/v1/payment-session/#create-payment-session) for details.
+When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
 
-## Note
+- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
+- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-This is a demo application. In production, you should:
-- Never expose API keys in the client app
-- Always create payment sessions from your secure backend server
-- Verify payment signatures on your backend
-- Implement proper error handling and logging
+## Congratulations! :tada:
 
+You've successfully run and modified your React Native App. :partying_face:
+
+### Now what?
+
+- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
+- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+
+# Troubleshooting
+
+If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+
+# Learn More
+
+To learn more about React Native, take a look at the following resources:
+
+- [React Native Website](https://reactnative.dev) - learn more about React Native.
+- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
+- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
+- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
+- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
